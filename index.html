@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электрондук журнал - Онлайн синхрондоштуруу</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 Электрондук журнал <span style="background:#10b981; font-size:12px; padding:4px 12px; border-radius:20px;">🌐 Онлайн синхрондоштуруу</span></h1>
+        <p>Студенттер QR кодду сканерлеп, аты-жөнүн жазышат — сиз дароо көрөсүз</p>
+    </div>
+
+    <!-- Мугалим режими -->
+    <div id="teacherPanel">
+        <div class="card">
+            <h2>📱 QR код (эшикке илиңиз)</h2>
+            <div class="qr-container"><div id="qrcode"></div></div>
+            <div style="text-align:center;">
+                <button class="btn-print" onclick="printQR()">🖨️ QR кодду басып чыгаруу</button>
+                <button onclick="startNewLesson()">🔄 Жаңы сабак баштоо</button>
+            </div>
+            <div class="info-note">💡 Студенттер бул QR кодду сканерлеп, өздөрүнүн аты-жөнүн жазып катталышат. Алардын маалыматы төмөндө дароо көрүнөт.</div>
+        </div>
+        <div class="card">
+            <h2>✅ Келген студенттер</h2>
+            <div><span class="count-badge">👥 Жалпы: <span id="count">0</span></span></div>
+            <div id="studentsList" style="max-height:450px; overflow-y:auto;"></div>
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn-excel" onclick="exportToExcel()">📊 Excel файлга сактоо</button>
+                <button class="btn-danger" onclick="clearAll()">🗑️ Баарын тазалоо</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Студент режими (каттоо бети) -->
+    <div id="studentPanel" class="hidden">
+        <div class="card">
+            <h2>📝 Сабакка каттоо</h2>
+            <input type="text" id="studentName" placeholder="Аты-жөнүңүз (мисалы: Асанов Бек)">
+            <input type="text" id="studentGroup" placeholder="Классыңыз (мисалы: 11-А)">
+            <button onclick="registerStudent()" style="width:100%; padding:14px;">✅ Сабакка келдим</button>
+            <div id="studentMessage"></div>
+            <div class="info-note">⚠️ Ар бир студент бир гана жолу каттала алат.</div>
+        </div>
+    </div>
+</div>
+
+<button class="mode-switch no-print" onclick="toggleMode()" id="modeBtn">👨‍🎓 Студент режими</button>
+
+
+<script src="./script.js"></script>
+</body>
+</html>
